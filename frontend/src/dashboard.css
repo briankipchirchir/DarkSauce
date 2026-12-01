@@ -1087,3 +1087,25 @@
   .dx-swipe, .dx-swipe-arrows i, .dx-tbl-add.beckon, .dx-ptable-box.fade.nudge::after { animation: none !important; }
   .dx-swipe-arrows i { opacity: 1; }
 }
+
+
+/* Product table: fixed header, only the rows scroll */
+.dx-ptable-wrap {
+  max-height: clamp(320px, calc(100dvh - 240px), 640px); /* box height; rows scroll inside it */
+  overflow: auto;
+}
+
+.dx-ptable thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #0d1110;                 /* solid, so rows don't show through */
+  box-shadow: 0 1px 0 var(--line);     /* border line stays visible while scrolling */
+}
+
+/* the first header cell is pinned both ways, so it sits above everything */
+.dx-ptable thead th.sticky {
+  left: 0;
+  z-index: 4;
+  box-shadow: 0 1px 0 var(--line), 1px 0 0 var(--line);
+}
