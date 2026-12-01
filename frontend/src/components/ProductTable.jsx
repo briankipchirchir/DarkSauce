@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
 import { CATEGORIES } from "../data.js";
 
@@ -19,7 +19,7 @@ const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : v);
 const money = (v) => (isNaN(Number(v)) ? v : `$${Number(v).toFixed(2)}`);
 
 const VEGETABLE = {
-  match: ["DUMPS", "vegetable"],
+  match: ["vegetables", "vegetable"],
   columns: [
     { key: "type", label: "Type", get: (p, subLabel) => pick(p, "type") === "—" ? subLabel || p.name : p.type, strong: true },
     { key: "bestBefore", label: "Before", get: (p) => pick(p, "bestBefore", "before", "best_before") },
@@ -33,7 +33,7 @@ const VEGETABLE = {
 };
 
 const FERTILIZER = {
-  match: ["NON VBv CCs", "fertilizer", "fertilisers", "fertiliser"],
+  match: ["fertilizers", "fertilizer", "fertilisers", "fertiliser"],
   columns: [
     { key: "code", label: "Product code", get: (p) => pick(p, "productCode", "code", "sku", "id"), strong: true },
     { key: "expiry", label: "Expiry", get: (p) => pick(p, "expiry", "expiryDate") },
@@ -87,6 +87,15 @@ export default function ProductTable({ products, flash, onAdd }) {
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
 
+  // ---- "scroll sideways" hint: only when the table is wider than the screen ----
+  const wrapRef = useRef(null);
+  const [overflow, setOverflow] = useState(false); // table wider than its box
+  const [touched, setTouched] = useState(false);   // user already scrolled sideways
+  const [atEnd, setAtEnd] = useState(false);       // reached the Action column
+
+  // new category = show the hint again
+  useEffect(() => setTouched(false), [catId]);
+
   // keep a valid category selected
   useEffect(() => {
     if (!cats.find((c) => c.id === catId)) setCatId(cats[0]?.id || "all");
@@ -134,6 +143,30 @@ export default function ProductTable({ products, flash, onAdd }) {
   const cur = Math.min(page, pages);
   const start = (cur - 1) * pageSize;
   const rows = filtered.slice(start, start + pageSize);
+
+  // measure whether the table is wider than the screen (declared after `filtered`/`rows`)
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const measure = () => {
+      setOverflow(el.scrollWidth - el.clientWidth > 8);
+      setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 8);
+    };
+    const onScroll = () => {
+      if (el.scrollLeft > 12) setTouched(true);
+      measure();
+    };
+    measure();
+    el.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", measure);
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    ro && ro.observe(el);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", measure);
+      ro && ro.disconnect();
+    };
+  }, [catId, cur, pageSize, filtered.length]);
 
   const toggleSort = (key) =>
     setSort((s) => (s.key === key ? { key, dir: s.dir === "asc" ? "desc" : "asc" } : { key, dir: "asc" }));
@@ -192,7 +225,14 @@ export default function ProductTable({ products, flash, onAdd }) {
       </div>
 
       {/* ---------- table ---------- */}
-      <div className="dx-table-wrap dx-ptable-wrap">
+      {overflow && !touched && (
+        <div className="dx-swipe" role="status">
+          <span>Swipe sideways to see price &amp; Add to cart</span>
+          <span className="dx-swipe-arrows" aria-hidden="true"><i /><i /><i /></span>
+        </div>
+      )}
+      <div className={"dx-ptable-box" + (overflow && !atEnd ? " fade" : "") + (overflow && !touched ? " nudge" : "")}>
+      <div className="dx-table-wrap dx-ptable-wrap" ref={wrapRef}>
         <table className="dx-table dx-ptable">
           <thead>
             <tr>
@@ -224,7 +264,7 @@ export default function ProductTable({ products, flash, onAdd }) {
                   <td className="act">
                     <button
                       type="button"
-                      className={"dx-tbl-add" + (flash === p.id ? " ok" : "")}
+                      className={"dx-tbl-add" + (flash === p.id ? " ok" : "") + (overflow && !touched && p === rows[0] ? " beckon" : "")}
                       disabled={soldOut}
                       onClick={() => onAdd(p.id)}
                       aria-label={flash === p.id ? "Added" : "Add to cart"}
@@ -238,6 +278,7 @@ export default function ProductTable({ products, flash, onAdd }) {
             })}
           </tbody>
         </table>
+      </div>
       </div>
 
       {/* ---------- pagination ---------- */}
