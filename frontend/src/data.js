@@ -447,36 +447,36 @@ export const PRODUCTS = [
 
 
 
-   P(2344, "DUMPS",             "DUMPS", "DUMPS", 150,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 5000 }),
-  P(2444, "DUMPS",             "DUMPS", "DUMPS", 82,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 5021 }),
-  P(44, "DUMPS",            "DUMPS", "DUMPS", 156, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 6744 }),  
- P(2344, "DUMPS",             "DUMPS", "DUMPS", 35,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 10551 }),
-  P(2444, "DUMPS",             "DUMPS", "DUMPS", 40,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 11729 }),
-  P(2544, "DUMPS",            "DUMPS", "DUMPS", 202, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 4431 }),  
+   P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 150,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 5000 }),
+  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 82,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 5021 }),
+  P(44, "MASTERCARD",            "DUMPS", "DUMPS", 156, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 6744 }),  
+ P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 35,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 10551 }),
+  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 40,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 11729 }),
+  P(2544, "MASTERCARD",            "DUMPS", "DUMPS", 202, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 4431 }),  
 
-   P(2300, "DUMPS",             "DUMPS", "DUMPS", 190,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 1955 }),
-  P(2400, "DUMPS",             "DUMPS", "DUMPS", 210,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 8494}),
-  P(2500, "DUMPS",            "DUMPS", "DUMPS", 215, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 5391 }),  
+   P(2300, "MASTERCARD",             "DUMPS", "DUMPS", 190,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 1955 }),
+  P(2400, "VISA",             "DUMPS", "DUMPS", 210,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 8494}),
+  P(2500, "VISA",            "DUMPS", "DUMPS", 215, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 5391 }),  
 
-   P(2311, "DUMPS",             "DUMPS", "DUMPS", 125,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 11052 }),
-  P(2411, "DUMPS",             "DUMPS", "DUMPS", 52,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 10358 }),
-  P(2511, "DUMPS",            "DUMPS", "DUMPS", 89, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 6476 }),  
+   P(2311, "VISA",             "DUMPS", "DUMPS", 125,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 11052 }),
+  P(2411, "VISA",             "DUMPS", "DUMPS", 52,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 10358 }),
+  P(2511, "VISA",            "DUMPS", "DUMPS", 89, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 6476 }),  
 
-   P(2377, "DUMPS",             "DUMPS", "DUMPS", 89,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 6476 }),
-  P(2477, "DUMPS",             "DUMPS", "DUMPS", 152,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 9492 }),
-  P(2577, "DUMPS",            "DUMPS", "DUMPS", 182, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 13667 }),  
+   P(2377, "VISA",             "DUMPS", "DUMPS", 89,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 6476 }),
+  P(2477, "VISA",             "DUMPS", "DUMPS", 152,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 9492 }),
+  P(2577, "DISCOVER",            "DUMPS", "DUMPS", 182, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 13667 }),  
 
-   P(2388, "DUMPS",             "DUMPS", "DUMPS", 146,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 7106 }),
-  P(2488, "DUMPS",             "DUMPS", "DUMPS", 75,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 6252 }),
-  P(2588, "DUMPS",            "DUMPS", "DUMPS", 236, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 7186 }),  
+   P(2388, "DISCOVER",             "DUMPS", "DUMPS", 146,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 7106 }),
+  P(2488, "DISCOVER",             "DUMPS", "DUMPS", 75,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 6252 }),
+  P(2588, "DISCOVER",            "DUMPS", "DUMPS", 236, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 7186 }),  
 
-   P(2399, "DUMPS",             "DUMPS", "DUMPS", 40,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 12661 }),
-  P(2499, "DUMPS",             "DUMPS", "DUMPS", 68,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 12211 }),
-  P(2599, "DUMPS",            "DUMPS", "DUMPS", 197, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 9733 }),  
+   P(2399, "DISCOVER",             "DUMPS", "DUMPS", 40,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 12661 }),
+  P(2499, "DISCOVER",             "DUMPS", "DUMPS", 68,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 12211 }),
+  P(2599, "AMEX",            "DUMPS", "DUMPS", 197, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 9733 }),  
 
-   P(2366, "DUMPS",             "DUMPS", "DUMPS", 166,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 2179 }),
-  P(2466, "DUMPS",             "DUMPS", "DUMPS", 198,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 2476 }),
-  P(2566, "DUMPS",            "DUMPS", "DUMPS", 244, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 4319 }),  
+   P(2366, "AMEX",             "DUMPS", "DUMPS", 166,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 2179 }),
+  P(2466, "AMEX",             "DUMPS", "DUMPS", 198,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 2476 }),
+  P(2566, "AMEX",            "DUMPS", "DUMPS", 244, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 4319 }),  
 
 
 
