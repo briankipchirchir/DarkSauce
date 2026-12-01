@@ -447,15 +447,14 @@ export const PRODUCTS = [
 
 
 
-   P(2344,     "MASTERCARD" ,       "DUMPS", "DUMPS", 150,  { image: productImg("MASTER.png"),  type:"MASTERCARD", bin:"123456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 5000 }),
-  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 82,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 5021 }),
-  P(44, "MASTERCARD",            "DUMPS", "DUMPS", 156, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 6744 }),  
- P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 35,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 10551 }),
-  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 40,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 11729 }),
-  P(2544, "MASTERCARD",            "DUMPS", "DUMPS", 202, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 4431 }),  
-
-   P(2300, "MASTERCARD",             "DUMPS", "DUMPS", 190,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 1955 }),
-  P(2400, "VISA",             "DUMPS", "DUMPS", 210,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 8494}),
+   P(2344,     "MASTERCARD" ,       "DUMPS", "DUMPS", 150,  { type:"MASTERCARD", bin:"223456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 5000 }),
+  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 82,  { type:"MASTERCARD", bin:"623456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip",stock: 1, balance: 5021 }),
+  P(44, "MASTERCARD",            "DUMPS", "DUMPS", 156, { type:"MASTERCARD", bin:"623756", bank: "DZ bank", country: "US", state: "NJ", freshness: "Fresh", vip:"vip", stock: 2, balance: 6744 }),  
+ P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 35,  { type:"MASTERCARD", bin:"523956", bank: "Regions Bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 10551 }),
+  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 40,  { type:"MASTERCARD", bin:"823456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 11729 }),
+  P(2544, "MASTERCARD",            "DUMPS", "DUMPS", 202, { type:"MASTERCARD", bin:"323656", bank: "BMO Harris", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 2, balance: 4431 }),  
+   P(2300, "MASTERCARD",             "DUMPS", "DUMPS", 190,  { type:"MASTERCARD", bin:"423456", bank: "BMO Harris", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 1955 }),
+  P(2400, "VISA",             "DUMPS", "DUMPS", 210,  { type:"VISA", bin:"333456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 8494}),
   P(2500, "VISA",            "DUMPS", "DUMPS", 215, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 5391 }),  
 
    P(2311, "VISA",             "DUMPS", "DUMPS", 125,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 11052 }),
