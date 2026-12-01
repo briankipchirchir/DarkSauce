@@ -455,7 +455,7 @@ export const PRODUCTS = [
   P(2544, "MASTERCARD",            "DUMPS", "DUMPS", 202, { type:"MASTERCARD", bin:"323656", bank: "BMO Harris", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 2, balance: 4431 }),  
    P(2300, "MASTERCARD",             "DUMPS", "DUMPS", 190,  { type:"MASTERCARD", bin:"423456", bank: "BMO Harris", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 1955 }),
   P(2400, "VISA",             "DUMPS", "DUMPS", 210,  { type:"VISA", bin:"333456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 8494}),
-  P(2500, "VISA",            "DUMPS", "DUMPS", 215, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 5391 }),  
+  P(2500, "VISA",            "DUMPS", "DUMPS", 215, { type:"VISA", bin:"633456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip",stock: 2, balance: 5391 }),  
 
    P(2311, "VISA",             "DUMPS", "DUMPS", 125,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 11052 }),
   P(2411, "VISA",             "DUMPS", "DUMPS", 52,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 10358 }),
