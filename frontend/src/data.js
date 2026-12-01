@@ -481,7 +481,7 @@ export const PRODUCTS = [
 
 
 
-   P(23441, "NON VBv CCs",             "NON VBv CCs", "NON VBv CCs", 65,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 4143 }),
+   P(23441, "NON VBv CCs",             "NON VBv CCs", "NON VBv CCs", 65,  { expiry: "05/2027", country: "US", bank: "KeyBank", level: "standard", network:"Visa", address:"Yes",email:"yes", seller:"specter_trade" stock: 11, balance: 4143 }),
   P(24441, "NON VBv CCs",             "NON VBv CCs", "NON VBv CCs", 35,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 2127 }),
   P(4411, "NON VBv CCs",            "NON VBv CCs", "NON VBv CCs", 47, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 2952 }),  
  P(23441, "NON VBv CCs",             "NON VBv CCs", "NON VBv CCs", 27,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 1697 }),
