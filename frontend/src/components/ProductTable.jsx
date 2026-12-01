@@ -37,7 +37,7 @@ const freshTone = (v) => {
 const VEGETABLE = {
   match: ["DUMPS", "vegetable"],
   columns: [
-    { key: "TYPE", label: "TYPE", get: (p, subLabel) => pick(p, "type") === "—" ? subLabel || p.name : p.type, strong: true },
+    { key: "type", label: "TYPE", get: (p) => pick(p, "type"), strong: true },
     { key: "BIN", label: "BIN", get: (p) => pick(p, "bin",) },
     { key: "BANK", label: "BANK", get: (p) => pick(p, "bank"), chip: "expiry" },
     { key: "COUNTRY", label: "COUNTRY", get: (p) => pick(p, "country") },
