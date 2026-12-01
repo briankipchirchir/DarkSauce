@@ -450,15 +450,15 @@ export const PRODUCTS = [
    P(2344,     "MASTERCARD" ,       "DUMPS", "DUMPS", 150,  { type:"MASTERCARD", bin:"223456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 5000 }),
   P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 82,  { type:"MASTERCARD", bin:"623456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip",stock: 1, balance: 5021 }),
   P(44, "MASTERCARD",            "DUMPS", "DUMPS", 156, { type:"MASTERCARD", bin:"623756", bank: "DZ bank", country: "US", state: "NJ", freshness: "Fresh", vip:"vip", stock: 2, balance: 6744 }),  
- P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 35,  { type:"MASTERCARD", bin:"523956", bank: "Regions Bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 10551 }),
-  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 40,  { type:"MASTERCARD", bin:"823456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 11729 }),
+ P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 350,  { type:"MASTERCARD", bin:"523956", bank: "Regions Bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 10551 }),
+  P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 400,  { type:"MASTERCARD", bin:"823456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 11729 }),
   P(2544, "MASTERCARD",            "DUMPS", "DUMPS", 202, { type:"MASTERCARD", bin:"323656", bank: "BMO Harris", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 2, balance: 4431 }),  
    P(2300, "MASTERCARD",             "DUMPS", "DUMPS", 190,  { type:"MASTERCARD", bin:"423456", bank: "BMO Harris", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 1955 }),
   P(2400, "VISA",             "DUMPS", "DUMPS", 210,  { type:"VISA", bin:"333456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 8494}),
   P(2500, "VISA",            "DUMPS", "DUMPS", 215, { type:"VISA", bin:"633456", bank: "DZ bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip",stock: 2, balance: 5391 }),  
 
    P(2311, "VISA",             "DUMPS", "DUMPS", 125,  { type:"VISA", bin:"233456", bank: "Bank of America", country: "US", state: "CA", freshness: "Fresh", vip:"vip",stock: 11, balance: 11052 }),
-  P(2411, "VISA",             "DUMPS", "DUMPS", 52,  { type:"VISA", bin:"773456", bank: "Bank of America", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 10358 }),
+  P(2411, "VISA",             "DUMPS", "DUMPS", 232,  { type:"VISA", bin:"773456", bank: "Bank of America", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 10358 }),
   P(2511, "VISA",            "DUMPS", "DUMPS", 89, { type:"VISA", bin:"635856", bank: "Bank of America", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 2, balance: 6476 }),  
 
    P(2377, "VISA",             "DUMPS", "DUMPS", 89,  { type:"VISA", bin:"483456", bank: "PNC Bank", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 6476 }),
@@ -469,8 +469,8 @@ export const PRODUCTS = [
   P(2488, "DISCOVER",             "DUMPS", "DUMPS", 75,  { type:"DISCOVER", bin:"553456", bank: "Huntington", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 6252 }),
   P(2588, "DISCOVER",            "DUMPS", "DUMPS", 236, { type:"DISCOVER", bin:"883456", bank: "Huntington", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 2, balance: 7186 }),  
 
-   P(2399, "DISCOVER",             "DUMPS", "DUMPS", 40,  { type:"DISCOVER", bin:"223456", bank: "SunTrust", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 12661 }),
-  P(2499, "DISCOVER",             "DUMPS", "DUMPS", 68,  { type:"DISCOVER", bin:"393456", bank: "SunTrust", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 12211 }),
+   P(2399, "DISCOVER",             "DUMPS", "DUMPS", 236,  { type:"DISCOVER", bin:"223456", bank: "SunTrust", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 12661 }),
+  P(2499, "DISCOVER",             "DUMPS", "DUMPS", 198,  { type:"DISCOVER", bin:"393456", bank: "SunTrust", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 1, balance: 12211 }),
   P(2599, "AMEX",            "DUMPS", "DUMPS", 197, { type:"AMEX", bin:"323456", bank: "SunTrust", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 2, balance: 9733 }),  
 
    P(2366, "AMEX",             "DUMPS", "DUMPS", 166,  { type:"AMEX", bin:"873456", bank: "Capital One", country: "US", state: "CA", freshness: "Fresh", vip:"vip", stock: 11, balance: 2179 }),
