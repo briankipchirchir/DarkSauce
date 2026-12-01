@@ -19,7 +19,7 @@ const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : v);
 const money = (v) => (isNaN(Number(v)) ? v : `$${Number(v).toFixed(2)}`);
 
 const VEGETABLE = {
-  match: ["vegetables", "vegetable"],
+  match: ["DUMPS", "vegetable"],
   columns: [
     { key: "type", label: "Type", get: (p, subLabel) => pick(p, "type") === "—" ? subLabel || p.name : p.type, strong: true },
     { key: "bestBefore", label: "Before", get: (p) => pick(p, "bestBefore", "before", "best_before") },
@@ -33,7 +33,7 @@ const VEGETABLE = {
 };
 
 const FERTILIZER = {
-  match: ["fertilizers", "fertilizer", "fertilisers", "fertiliser"],
+  match: ["NON VBv CCs", "fertilizer", "fertilisers", "fertiliser"],
   columns: [
     { key: "code", label: "Product code", get: (p) => pick(p, "productCode", "code", "sku", "id"), strong: true },
     { key: "expiry", label: "Expiry", get: (p) => pick(p, "expiry", "expiryDate") },
