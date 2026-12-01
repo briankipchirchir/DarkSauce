@@ -875,10 +875,23 @@
   .dx-product .dx-desc { display: block; font-size: 11px; }
 }
 
-/* =====================  Product table + pagination  =====================
-   Paste at the very END of your stylesheet. */
-.dx-tbl { display: grid; gap: 14px; min-width: 0; }
 
+/* =====================  Products table (per-category columns, cards, pagination)  =====================
+   Everything for ProductTable.jsx lives in this block. */
+.dx-tbl { display: grid; gap: 12px; min-width: 0; }
+
+/* ---------- top bar: category tabs + layout toggle ---------- */
+.dx-tbl-bar { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.dx-tbl-tabs { flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+.dx-tbl-tabs::-webkit-scrollbar { display: none; }
+.dx-tbl-tab { flex: none; height: 38px; padding: 0 16px; background: var(--field); border: 1px solid var(--line); border-radius: 99px; color: #d7dedb; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; transition: border-color .2s, background .2s, color .2s; }
+.dx-tbl-tab.on { background: rgba(34,197,94,.14); border-color: var(--green); color: var(--green-hi); }
+
+.dx-viewtoggle { display: none; margin-left: auto; flex: none; padding: 3px; gap: 2px; border: 1px solid var(--line); border-radius: 99px; background: var(--field); }
+.dx-viewtoggle button { height: 30px; padding: 0 14px; border: 0; border-radius: 99px; background: none; color: var(--muted); font-size: 12px; font-weight: 700; font-family: inherit; cursor: pointer; transition: background .2s, color .2s; }
+.dx-viewtoggle button.on { background: var(--green); color: #03110a; }
+
+/* ---------- filters ---------- */
 .dx-tbl-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .dx-tbl-filters .dx-input { width: auto; height: 42px; font-size: 14px; }
 .dx-tbl-filters input[type="search"] { flex: 1 1 220px; min-width: 0; }
@@ -887,225 +900,189 @@
 .dx-check { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); font-size: 14px; white-space: nowrap; cursor: pointer; }
 .dx-check input { accent-color: var(--green); width: 16px; height: 16px; }
 
+/* removable filter chips */
+.dx-fchips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.dx-fchip { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 99px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35); color: var(--green-hi); font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background .2s; }
+.dx-fchip span { font-size: 15px; line-height: 1; opacity: .75; }
+.dx-fchip:hover { background: rgba(34,197,94,.22); }
+.dx-fclear { padding: 0 6px; background: none; border: 0; color: var(--muted); font-size: 12px; font-weight: 600; font-family: inherit; text-decoration: underline; cursor: pointer; }
+.dx-fclear:hover { color: var(--green-hi); }
+
+.dx-sortbar { display: none; gap: 8px; }
+.dx-sortbar .dx-input { flex: 1; min-width: 0; height: 40px; font-size: 14px; }
+.dx-sortbar .dx-btn { flex: none; height: 40px; }
+
+/* ---------- table box: only the rows scroll ---------- */
+.dx-ptable-box { position: relative; min-width: 0; --actw: 44px; }
 .dx-tbl .dx-table-wrap { border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); }
-.dx-ptable th { padding: 12px 12px; }
-.dx-ptable td { padding: 10px 12px; vertical-align: middle; }
-.dx-ptable tbody tr:hover { background: rgba(255,255,255,.03); }
+.dx-ptable-wrap {
+  max-height: clamp(320px, calc(100dvh - 240px), 640px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(34,197,94,.45) transparent;
+}
+.dx-ptable-wrap::-webkit-scrollbar { width: 8px; height: 8px; }
+.dx-ptable-wrap::-webkit-scrollbar-thumb { background: rgba(34,197,94,.4); border-radius: 99px; }
+.dx-ptable-wrap::-webkit-scrollbar-thumb:hover { background: rgba(34,197,94,.65); }
+.dx-ptable-wrap::-webkit-scrollbar-corner { background: transparent; }
+
+.dx-ptable { font-size: 13px; font-variant-numeric: tabular-nums; }
+.dx-ptable th, .dx-ptable td { padding: 9px 10px; vertical-align: middle; }
+.dx-ptable th { font-size: 11px; }
+.dx-ptable td.strong { font-weight: 700; }
+.dx-ptable .num { text-align: right; }
+.dx-ptable td:not(.wide) { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
+.dx-ptable .act { width: 1%; text-align: right; }
+.dx-dash { color: var(--muted); }
+
+/* rows: zebra + hover (one variable so sticky cells always match their row) */
+.dx-ptable tbody tr { --rb: #0d1110; background: var(--rb); animation: dxrow .3s ease-out both; animation-delay: calc(var(--i, 0) * 25ms); }
+.dx-ptable tbody tr:nth-child(even) { --rb: #111715; }
+@media (hover: hover) { .dx-ptable tbody tr:hover { --rb: #16201b; } }
+
+/* long text: one line with "…", tap to expand */
+.dx-ptable td.wide { min-width: 0; max-width: 140px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.dx-ptable td.wide.open { max-width: 240px; white-space: normal; overflow: visible; line-height: 1.35; overflow-wrap: anywhere; }
+
+/* fixed header (stays while rows scroll) */
+.dx-ptable thead th { position: sticky; top: 0; z-index: 3; background: #0d1110; box-shadow: 0 1px 0 var(--line); }
+.dx-ptable thead th.sticky { left: 0; z-index: 5; box-shadow: 0 1px 0 var(--line), 1px 0 0 var(--line); }
+.dx-ptable thead th.act { right: 0; z-index: 5; box-shadow: 0 1px 0 var(--line), -1px 0 0 var(--line); }
+.dx-ptable-box.scrolled thead th { box-shadow: 0 1px 0 var(--line), 0 10px 14px -10px rgba(0,0,0,.9); }
+.dx-ptable-box.scrolled thead th.sticky { box-shadow: 0 1px 0 var(--line), 1px 0 0 var(--line), 0 10px 14px -10px rgba(0,0,0,.9); }
+.dx-ptable-box.scrolled thead th.act { box-shadow: 0 1px 0 var(--line), -1px 0 0 var(--line), 0 10px 14px -10px rgba(0,0,0,.9); }
+
+/* first column pinned on the left, Action pinned on the right */
+.dx-ptable td.sticky { position: sticky; left: 0; z-index: 2; background: var(--rb); box-shadow: 1px 0 0 var(--line); }
+.dx-ptable td.act { position: sticky; right: 0; z-index: 2; background: var(--rb); box-shadow: -1px 0 0 var(--line); }
+
 .dx-th { background: none; border: 0; padding: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
 .dx-th:hover { color: var(--green-hi); }
-
-.dx-tbl-pic { width: 64px; }
-.dx-tbl-pic .dx-thumb { width: 52px; aspect-ratio: 1; border-radius: 10px; }
-.dx-tbl-name { white-space: normal !important; min-width: 200px; max-width: 420px; }
-.dx-tbl-name b { display: block; font-size: 14px; }
-.dx-tbl-name small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.4; }
 .dx-out { color: var(--danger); font-weight: 600; font-size: 13px; }
-.dx-tbl-empty { text-align: center !important; padding: 36px 10px !important; color: var(--muted); }
+.dx-ptable .dx-out, .dx-pcard .dx-out { font-size: 12px; white-space: nowrap; }
 
-.dx-tbl-add { display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35); border-radius: 8px; color: var(--green-hi); font-weight: 600; font-size: 13px; }
+/* ---------- status pills (freshness / expiry / seller) ---------- */
+.dx-st { display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border: 1px solid transparent; border-radius: 99px; font-size: .92em; font-weight: 600; white-space: nowrap; }
+.dx-st::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
+.dx-st.ok { color: #4ade80; background: rgba(34,197,94,.12); border-color: rgba(34,197,94,.3); }
+.dx-st.warn { color: #fbbf24; background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.32); }
+.dx-st.bad { color: #f87171; background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.32); }
+.dx-st.neutral { color: #c4cdc8; background: rgba(255,255,255,.06); border-color: var(--line); }
+.dx-st.neutral::before { display: none; }
+
+/* ---------- add to cart button + feedback ---------- */
+.dx-tbl-add { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 30px; padding: 0 10px; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.35); border-radius: 8px; color: var(--green-hi); font-size: 12px; font-weight: 600; font-family: inherit; cursor: pointer; transition: background .2s; }
 .dx-tbl-add:hover:not(:disabled) { background: rgba(34,197,94,.22); }
-.dx-tbl-add.ok { background: var(--green); color: #03110a; }
+.dx-tbl-add.ok { background: var(--green); color: #03110a; animation: dxbtnpop .35s ease-out; }
 .dx-tbl-add:disabled { opacity: .5; cursor: not-allowed; }
 
-/* pagination */
-.dx-pager { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; justify-content: space-between; }
+/* the row flashes green when something is added (needs @property; harmless if unsupported) */
+@property --fl { syntax: "<number>"; inherits: false; initial-value: 0; }
+.dx-ptable tbody tr.flashrow td,
+.dx-pcard.flashrow { --fl: 1; animation: dxflash 1s ease-out forwards; background-image: linear-gradient(rgba(34,197,94,calc(var(--fl) * .26)), rgba(34,197,94,calc(var(--fl) * .26))); }
+
+/* ---------- loading skeleton ---------- */
+.dx-sk { display: block; height: 12px; max-width: 100%; border-radius: 6px; background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.15), rgba(255,255,255,.06)); background-size: 200% 100%; animation: dxsk 1.1s linear infinite; }
+
+/* ---------- empty state ---------- */
+.dx-empty2 { display: grid; justify-items: center; gap: 6px; padding: 38px 16px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 16px; }
+.dx-empty2 svg { color: var(--green); opacity: .8; margin-bottom: 4px; }
+.dx-empty2 b { color: var(--text); font-size: 16px; }
+.dx-empty2 p { margin: 0 0 8px; font-size: 14px; }
+
+/* ---------- card view (phones) ---------- */
+.dx-cards { display: none; }
+.dx-pcard { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.025); font-variant-numeric: tabular-nums; animation: dxrow .35s ease-out both; animation-delay: calc(var(--i, 0) * 30ms); }
+.dx-pcard-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.dx-pcard-title b { font-size: 15px; }
+.dx-pcard-price { color: var(--green-hi); font: 700 18px "Space Grotesk", sans-serif; white-space: nowrap; }
+.dx-pcard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin: 0; }
+.dx-pcard-grid .full { grid-column: 1 / -1; }
+.dx-pcard-grid dt { color: var(--muted); font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+.dx-pcard-grid dd { margin: 3px 0 0; font-size: 13px; overflow-wrap: anywhere; }
+.dx-tbl .dx-tbl-add.dx-card-add { width: 100%; height: 40px; padding: 0 12px; font-size: 13px; }
+
+/* ---------- swipe hint (table view, phones) ---------- */
+.dx-ptable-box::after {
+  content: ""; position: absolute; top: 1px; bottom: 1px; right: var(--actw); width: 40px;
+  pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: linear-gradient(90deg, transparent, rgba(7,9,10,.9));
+}
+.dx-ptable-box.fade::after { opacity: 1; }
+.dx-ptable-box.fade.nudge::after { animation: dxfade 1.8s ease-in-out infinite; }
+
+.dx-swipe { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 8px 14px; border-radius: 12px; border: 1px solid rgba(34,197,94,.3); background: linear-gradient(90deg, rgba(34,197,94,.04), rgba(34,197,94,.16), rgba(34,197,94,.04)); background-size: 200% 100%; animation: dxshine 3s linear infinite; color: var(--green-hi); font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+.dx-swipe-arrows { display: inline-flex; }
+.dx-swipe-arrows i { width: 8px; height: 8px; margin-left: -2px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: rotate(45deg); opacity: .2; animation: dxchev 1.2s ease-in-out infinite; }
+.dx-swipe-arrows i:nth-child(2) { animation-delay: .15s; }
+.dx-swipe-arrows i:nth-child(3) { animation-delay: .3s; }
+
+/* ---------- back to top ---------- */
+.dx-totop { position: fixed; z-index: 44; left: 14px; bottom: calc(var(--tick, 44px) + 18px + env(safe-area-inset-bottom, 0px)); display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px; border: 1px solid rgba(34,197,94,.45); border-radius: 99px; background: rgba(13,17,16,.92); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--green-hi); font-size: 13px; font-weight: 700; font-family: inherit; box-shadow: 0 10px 28px rgba(0,0,0,.55); cursor: pointer; animation: dxbtnpop .25s ease-out; }
+.dx-totop:hover { background: rgba(34,197,94,.2); }
+
+/* ---------- pagination ---------- */
+.dx-pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 18px; }
 .dx-pager-info { color: var(--muted); font-size: 13px; }
 .dx-pager-size { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
 .dx-pager-size .dx-input { width: 76px; height: 36px; padding: 0 8px; font-size: 14px; }
 .dx-pager-nav { display: flex; align-items: center; gap: 6px; }
-.dx-pager-nav button { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; background: var(--field); border: 1px solid var(--line); border-radius: 10px; font-size: 14px; font-weight: 600; }
+.dx-pager-nav button { display: grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; background: var(--field); border: 1px solid var(--line); border-radius: 10px; color: inherit; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; }
 .dx-pager-nav button:hover:not(:disabled) { border-color: rgba(74,222,128,.45); }
 .dx-pager-nav button.on { background: rgba(34,197,94,.14); border-color: var(--green); color: var(--green-hi); }
 .dx-pager-nav button:disabled { opacity: .4; cursor: not-allowed; }
 .dx-pager-gap { color: var(--muted); padding: 0 2px; }
 
-@media (max-width: 560px) {
-  .dx-tbl-filters .dx-num { flex: 1 1 calc(50% - 5px); }
-  .dx-tbl-filters select { flex: 1 1 100%; }
-  .dx-pager { justify-content: center; }
-  .dx-ptable th:nth-child(3), .dx-ptable td:nth-child(3) { display: none; } /* hide Category column on phones */
-}
-
-/* =====================  Compact product table (per-category columns)  =====================
-   Paste at the very END of your stylesheet. It replaces the old
-   "hide Category column on phones" rule and the old .dx-ptable sizing. */
-
-/* category tabs */
-.dx-tbl-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.dx-tbl-tabs::-webkit-scrollbar { display: none; }
-.dx-tbl-tab { flex: none; height: 38px; padding: 0 16px; background: var(--field); border: 1px solid var(--line); border-radius: 99px; color: #d7dedb; font-size: 14px; font-weight: 600; }
-.dx-tbl-tab.on { background: rgba(34,197,94,.14); border-color: var(--green); color: var(--green-hi); }
-
-/* table: tight, fixed rhythm */
-.dx-ptable-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-.dx-ptable { font-size: 13px; }
-.dx-ptable th, .dx-ptable td { padding: 9px 10px; vertical-align: middle; }
-.dx-ptable th { font-size: 11px; background: rgba(255,255,255,.03); }
-.dx-ptable td.strong { font-weight: 700; }
-.dx-ptable .num { text-align: right; }
-.dx-ptable td.wide { white-space: normal; min-width: 170px; max-width: 260px; line-height: 1.35; }
-.dx-ptable td:not(.wide) { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
-.dx-ptable .act { width: 1%; text-align: right; }
-
-/* first column stays visible while scrolling sideways */
-.dx-ptable th.sticky, .dx-ptable td.sticky {
-  position: sticky; left: 0; z-index: 2;
-  background: #0d1110; box-shadow: 1px 0 0 var(--line);
-}
-.dx-ptable th.sticky { z-index: 3; }
-
-.dx-tbl-add { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
-
-/* phones: show as much as possible */
-@media (max-width: 560px) {
-  .dx-tbl { gap: 10px; }
-  .dx-tbl-filters { gap: 6px; }
-  .dx-tbl-filters .dx-input, .dx-check { height: 38px; font-size: 14px; }
-  .dx-tbl-filters input[type="search"] { flex: 1 1 100%; }
-  .dx-tbl-filters select { flex: 1 1 calc(50% - 3px); }
-  .dx-tbl-filters .dx-num { flex: 1 1 calc(25% - 5px); min-width: 0; }
-
-  .dx-ptable { font-size: 11px; }
-  .dx-ptable th, .dx-ptable td { padding: 7px 6px; }
-  .dx-ptable th { font-size: 9.5px; letter-spacing: .04em; }
-  .dx-ptable td:not(.wide) { max-width: 96px; }
-  .dx-ptable td.wide { min-width: 120px; max-width: 150px; }
-  .dx-ptable th.sticky, .dx-ptable td.sticky { max-width: 92px; white-space: normal; line-height: 1.25; }
-
-  /* action becomes an icon-only button */
-  .dx-add-txt { display: none; }
-  .dx-tbl-add { width: 30px; padding: 0; justify-content: center; }
-
-  /* undo the old rule that hid the 3rd column */
-  .dx-ptable th:nth-child(3), .dx-ptable td:nth-child(3) { display: table-cell; }
-
-  .dx-pager { gap: 8px 12px; }
-}
-
-/* =====================  Compact product table (per-category columns)  =====================
-   Paste at the very END of your stylesheet. It replaces the old
-   "hide Category column on phones" rule and the old .dx-ptable sizing. */
-
-/* category tabs */
-.dx-tbl-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
-.dx-tbl-tabs::-webkit-scrollbar { display: none; }
-.dx-tbl-tab { flex: none; height: 38px; padding: 0 16px; background: var(--field); border: 1px solid var(--line); border-radius: 99px; color: #d7dedb; font-size: 14px; font-weight: 600; }
-.dx-tbl-tab.on { background: rgba(34,197,94,.14); border-color: var(--green); color: var(--green-hi); }
-
-/* table: tight, fixed rhythm */
-.dx-ptable-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
-.dx-ptable { font-size: 13px; }
-.dx-ptable th, .dx-ptable td { padding: 9px 10px; vertical-align: middle; }
-.dx-ptable th { font-size: 11px; background: rgba(255,255,255,.03); }
-.dx-ptable td.strong { font-weight: 700; }
-.dx-ptable .num { text-align: right; }
-.dx-ptable td.wide { white-space: normal; min-width: 170px; max-width: 260px; line-height: 1.35; }
-.dx-ptable td:not(.wide) { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
-.dx-ptable .act { width: 1%; text-align: right; }
-
-/* first column stays visible while scrolling sideways */
-.dx-ptable th.sticky, .dx-ptable td.sticky {
-  position: sticky; left: 0; z-index: 2;
-  background: #0d1110; box-shadow: 1px 0 0 var(--line);
-}
-.dx-ptable th.sticky { z-index: 3; }
-
-.dx-tbl-add { height: 30px; padding: 0 10px; font-size: 12px; border-radius: 8px; }
-
-/* phones: show as much as possible */
-@media (max-width: 560px) {
-  .dx-tbl { gap: 10px; }
-  .dx-tbl-filters { gap: 6px; }
-  .dx-tbl-filters .dx-input, .dx-check { height: 38px; font-size: 14px; }
-  .dx-tbl-filters input[type="search"] { flex: 1 1 100%; }
-  .dx-tbl-filters select { flex: 1 1 calc(50% - 3px); }
-  .dx-tbl-filters .dx-num { flex: 1 1 calc(25% - 5px); min-width: 0; }
-
-  .dx-ptable { font-size: 11px; }
-  .dx-ptable th, .dx-ptable td { padding: 7px 6px; }
-  .dx-ptable th { font-size: 9.5px; letter-spacing: .04em; }
-  .dx-ptable td:not(.wide) { max-width: 96px; }
-  .dx-ptable td.wide { min-width: 120px; max-width: 150px; }
-  .dx-ptable th.sticky, .dx-ptable td.sticky { max-width: 92px; white-space: normal; line-height: 1.25; }
-
-  /* action becomes an icon-only button */
-  .dx-add-txt { display: none; }
-  .dx-tbl-add { width: 30px; padding: 0; justify-content: center; }
-
-  /* undo the old rule that hid the 3rd column */
-  .dx-ptable th:nth-child(3), .dx-ptable td:nth-child(3) { display: table-cell; }
-
-  .dx-pager { gap: 8px 12px; }
-}
-
-/* =====================  "Swipe sideways" hint  ===================== */
-.dx-ptable-box { position: relative; min-width: 0; }
-
-/* soft fade on the right edge while there is more to see; pulses gently */
-.dx-ptable-box::after {
-  content: ""; position: absolute; top: 1px; right: 1px; bottom: 1px; width: 46px;
-  border-radius: 0 16px 16px 0; pointer-events: none; opacity: 0; transition: opacity .25s;
-  background: linear-gradient(90deg, transparent, rgba(7,9,10,.92));
-}
-.dx-ptable-box.fade::after { opacity: 1; }
-.dx-ptable-box.fade.nudge::after { animation: dxfade 1.8s ease-in-out infinite; }
-
-/* banner above the table */
-.dx-swipe {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  padding: 8px 14px; border-radius: 12px;
-  border: 1px solid rgba(34,197,94,.3);
-  background: linear-gradient(90deg, rgba(34,197,94,.04), rgba(34,197,94,.16), rgba(34,197,94,.04));
-  background-size: 200% 100%; animation: dxshine 3s linear infinite;
-  color: var(--green-hi); font-size: 12px; font-weight: 600; letter-spacing: .02em;
-}
-.dx-swipe-arrows { display: inline-flex; }
-.dx-swipe-arrows i {
-  width: 8px; height: 8px; margin-left: -2px;
-  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
-  transform: rotate(45deg); opacity: .2; animation: dxchev 1.2s ease-in-out infinite;
-}
-.dx-swipe-arrows i:nth-child(2) { animation-delay: .15s; }
-.dx-swipe-arrows i:nth-child(3) { animation-delay: .3s; }
-
-/* first Add button gently pulses until the user scrolls */
-.dx-tbl-add.beckon { animation: dxbeckon 1.6s ease-in-out infinite; }
-
-@keyframes dxchev  { 0%, 100% { opacity: .2; transform: translateX(-3px) rotate(45deg); } 50% { opacity: 1; transform: translateX(3px) rotate(45deg); } }
+/* ---------- animations ---------- */
+@keyframes dxrow { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dxflash { from { --fl: 1; } to { --fl: 0; } }
+@keyframes dxbtnpop { 0% { transform: scale(.85); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes dxsk { to { background-position: -200% 0; } }
+@keyframes dxchev { 0%, 100% { opacity: .2; transform: translateX(-3px) rotate(45deg); } 50% { opacity: 1; transform: translateX(3px) rotate(45deg); } }
 @keyframes dxshine { to { background-position: -200% 0; } }
-@keyframes dxfade  { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@keyframes dxbeckon {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
-  60%      { box-shadow: 0 0 0 8px rgba(34,197,94,0); }
+@keyframes dxfade { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* ---------- bigger screens ---------- */
+@media (min-width: 561px) { .dx-ptable-box { --actw: 86px; } }
+@media (min-width: 901px) { .dx-swipe { display: none; } }
+
+/* ---------- phones ---------- */
+@media (max-width: 560px) {
+  .dx-tbl { gap: 10px; }
+  .dx-viewtoggle { display: inline-flex; }
+  .dx-sortbar { display: flex; }
+
+  .dx-tbl-filters { gap: 6px; }
+  .dx-tbl-filters .dx-input, .dx-check { height: 38px; font-size: 14px; }
+  .dx-tbl-filters input[type="search"] { flex: 1 1 100%; }
+  .dx-tbl-filters select { flex: 1 1 calc(50% - 3px); }
+  .dx-tbl-filters .dx-num { flex: 1 1 calc(25% - 5px); min-width: 0; }
+
+  .dx-ptable { font-size: 11px; }
+  .dx-ptable th, .dx-ptable td { padding: 7px 6px; }
+  .dx-ptable th { font-size: 9.5px; letter-spacing: .04em; }
+  .dx-ptable td:not(.wide) { max-width: 96px; }
+  .dx-ptable th.sticky, .dx-ptable td.sticky { max-width: 92px; white-space: normal; line-height: 1.25; }
+  .dx-ptable td.wide { max-width: 110px; }
+  .dx-ptable td.wide.open { max-width: 200px; }
+  .dx-ptable th:nth-child(3), .dx-ptable td:nth-child(3) { display: table-cell; }
+
+  /* action becomes an icon-only button (cards keep their full button) */
+  .dx-add-txt { display: none; }
+  .dx-tbl-add { width: 30px; padding: 0; }
+
+  /* layout toggle decides what shows */
+  .dx-tbl.view-cards .dx-ptable-box, .dx-tbl.view-cards .dx-swipe { display: none; }
+  .dx-cards { display: grid; gap: 10px; }
+
+  .dx-pager { justify-content: center; gap: 8px 12px; }
+  .dx-totop { left: 10px; }
 }
 
-/* hint is only useful on narrow screens */
-@media (min-width: 901px) {
-  .dx-swipe { display: none; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .dx-swipe, .dx-swipe-arrows i, .dx-tbl-add.beckon, .dx-ptable-box.fade.nudge::after { animation: none !important; }
+  .dx-ptable tbody tr, .dx-pcard, .dx-sk, .dx-swipe, .dx-swipe-arrows i, .dx-tbl-add.ok, .dx-totop,
+  .dx-ptable-box.fade.nudge::after, .dx-ptable tbody tr.flashrow td, .dx-pcard.flashrow { animation: none !important; }
   .dx-swipe-arrows i { opacity: 1; }
-}
-
-
-/* Product table: fixed header, only the rows scroll */
-.dx-ptable-wrap {
-  max-height: clamp(320px, calc(100dvh - 240px), 640px); /* box height; rows scroll inside it */
-  overflow: auto;
-}
-
-.dx-ptable thead th {
-  position: sticky;
-  top: 0;
-  z-index: 2;
-  background: #0d1110;                 /* solid, so rows don't show through */
-  box-shadow: 0 1px 0 var(--line);     /* border line stays visible while scrolling */
-}
-
-/* the first header cell is pinned both ways, so it sits above everything */
-.dx-ptable thead th.sticky {
-  left: 0;
-  z-index: 4;
-  box-shadow: 0 1px 0 var(--line), 1px 0 0 var(--line);
 }
