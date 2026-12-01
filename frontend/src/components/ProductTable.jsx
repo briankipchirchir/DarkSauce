@@ -18,7 +18,8 @@ const pick = (p, ...names) => {
   return "—";
 };
 const yesNo = (v) => (v === true ? "Yes" : v === false ? "No" : v);
-const money = (v) => (isNaN(Number(v)) ? v : `$${Number(v).toFixed(2)}`);
+const money = (v) =>
+  isNaN(Number(v)) ? v : `$${Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
 // days until a date (negative = already past). null if not a date.
 const daysTo = (v) => {
@@ -43,7 +44,7 @@ const VEGETABLE = {
     { key: "COUNTRY", label: "COUNTRY", get: (p) => pick(p, "country") },
     { key: "STATE", label: "STATE", get: (p) => pick(p, "state") },
     { key: "VIP", label: "VIP", get: (p) => money(pick(p, "vip")), num: true },
-     { key: "BALANCE", label: "BALANCE", get: (p) => pick(p, "balance"), chip: "fresh" },
+     { key: "BALANCE", label: "BALANCE", get: (p) => money(pick(p, "balance")), chip: "fresh" },
     { key: "FRESHNESS", label: "FRESHNESS", get: (p) => pick(p, "freshness"), chip: "fresh" },
     { key: "PRICE", label: "PRICE", get: (p) => money(p.price), strong: true, num: true },
   ],
