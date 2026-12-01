@@ -1086,3 +1086,26 @@
   .dx-ptable-box.fade.nudge::after, .dx-ptable tbody tr.flashrow td, .dx-pcard.flashrow { animation: none !important; }
   .dx-swipe-arrows i { opacity: 1; }
 }
+
+/* =====================  Admin payments panel  ===================== */
+.adm-list { display: grid; gap: 12px; }
+.adm-claim { display: grid; gap: 10px; min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.025); }
+.adm-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.adm-top b { min-width: 0; overflow-wrap: anywhere; }
+.adm-meta { margin: 0; color: var(--muted); font-size: 13px; }
+.adm-meta b { color: var(--text); }
+.adm-tx { display: block; padding: 10px 12px; border: 1px dashed rgba(34,197,94,.4); border-radius: 10px; background: rgba(34,197,94,.05); color: var(--green-hi); font: 500 12px ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+.adm-actions, .adm-review { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.dx .dx-btn.adm-sm { height: 34px; padding: 0 12px; font-size: 13px; }
+.adm-check { margin: 0; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--field); font-size: 13px; line-height: 1.55; }
+.adm-check.good { border-color: rgba(34,197,94,.5); color: var(--green-hi); }
+.adm-check.warn { border-color: rgba(245,158,11,.5); color: #f5b94a; }
+.adm-check.bad { border-color: rgba(248,113,113,.5); color: var(--danger); }
+.adm-amt { display: inline-flex; align-items: center; gap: 6px; height: 42px; padding: 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--field); color: var(--muted); }
+.adm-amt:focus-within { border-color: var(--green); }
+.adm-amt input { width: 90px; background: none; border: 0; outline: 0; color: var(--text); font: 600 16px ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.adm-reject { color: var(--danger); border-color: rgba(248,113,113,.4); }
+@media (max-width: 560px) {
+  .adm-review .dx-btn { flex: 1 1 calc(50% - 4px); justify-content: center; }
+  .adm-amt { flex: 1 1 100%; }
+}

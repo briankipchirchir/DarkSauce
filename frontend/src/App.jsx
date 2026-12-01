@@ -8,6 +8,7 @@ import NotFound from "./components/NotFound.jsx";
 import { CartRoute, CheckoutRoute, OrdersRoute, AccountRoute, PayRoute } from "./components/pages.jsx";
 import { StoreProvider } from "./store.jsx";
 import { useAuth } from "./auth.jsx";
+import AdminPage from "./components/AdminPage.jsx";
 
 export default function App() {
   const { status, user, login, register, logout } = useAuth();
@@ -34,8 +35,10 @@ export default function App() {
             <Route path="orders" element={<OrdersRoute />} />
             <Route path="account" element={<AccountRoute />} />
             <Route path="pay" element={<PayRoute />} />
+            <Route path="/admin" element={<AdminPage />} />
             <Route path="login" element={<Navigate to="/" replace />} />
             <Route path="*" element={<NotFound />} />
+
           </Route>
         </Routes>
       </StoreProvider>
