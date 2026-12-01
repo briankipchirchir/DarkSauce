@@ -447,7 +447,7 @@ export const PRODUCTS = [
 
 
 
-   P(2344,     "MASTERCARD" ,       "DUMPS", "DUMPS", 150,  { image: productImg("MASTER.png"),  type:"MASTERCARD",  stock: 11, balance: 5000 }),
+   P(2344,     "MASTERCARD" ,       "DUMPS", "DUMPS", 150,  { image: productImg("MASTER.png"),  type:"MASTERCARD", bin:"123456", bank: "DZ bank",  stock: 11, balance: 5000 }),
   P(2444, "MASTERCARD",             "DUMPS", "DUMPS", 82,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 1, balance: 5021 }),
   P(44, "MASTERCARD",            "DUMPS", "DUMPS", 156, { image: productImg("MASTER.png"), description: "Credit for games and add-ons.", stock: 2, balance: 6744 }),  
  P(2344, "MASTERCARD",             "DUMPS", "DUMPS", 35,  { image: productImg("MASTER.png"),  description: "Credit for games and add-ons.", stock: 11, balance: 10551 }),
