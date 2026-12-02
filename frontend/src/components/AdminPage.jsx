@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import Icon from "./Icon.jsx";
-import { money } from "../store.jsx";
+import { money, fmtDate } from "../store.jsx";
 import { api } from "../api.js";
 import { usePrices } from "../payments.js";
 
@@ -8,14 +8,173 @@ import { usePrices } from "../payments.js";
 const BTC_ADDRESS = "bc1qaaswqgm0dtr0rl0evxjy562n5dta3vz0n98eml";
 const REQUIRED_CONF = 3;
 const EXPLORER = "https://mempool.space";
-const TABS = [
+
+const CLAIM_TABS = [
   { id: "PENDING", label: "Pending" },
   { id: "APPROVED", label: "Approved" },
   { id: "REJECTED", label: "Rejected" },
 ];
 
+const ORDER_TABS = [
+  { id: "PENDING", label: "To check" },
+  { id: "ACTION_REQUIRED", label: "Waiting on customer" },
+  { id: "REFUND_REQUESTED", label: "Refunds to send" },
+  { id: "COMPLETED", label: "Delivered" },
+  { id: "REFUNDED", label: "Refunded" },
+];
+
+const errText = (e, fallback) =>
+  e?.status === 403 ? "You do not have access to this page." : (e?.message || fallback);
+
 // Route: /admin   (the server only lets users with role ADMIN through; this page just shows what it returns)
 export default function AdminPage() {
+  const [section, setSection] = useState("orders");
+
+  return (
+    <section className="dx-page">
+      <header className="dx-page-head">
+        <div>
+          <span className="dx-eyebrow">Admin</span>
+          <h1>{section === "orders" ? "Orders" : "Payment claims"}</h1>
+        </div>
+      </header>
+
+      <div className="dx-coins" role="tablist" aria-label="Admin sections">
+        <button type="button" role="tab" aria-selected={section === "orders"} className={`dx-coin ${section === "orders" ? "on" : ""}`} onClick={() => setSection("orders")}>
+          Orders
+        </button>
+        <button type="button" role="tab" aria-selected={section === "deposits"} className={`dx-coin ${section === "deposits" ? "on" : ""}`} onClick={() => setSection("deposits")}>
+          Deposits
+        </button>
+      </div>
+
+      {section === "orders" ? <Orders /> : <Deposits />}
+    </section>
+  );
+}
+
+/* ------------------------------------------------------------------ Orders */
+
+function Orders() {
+  const [tab, setTab] = useState("PENDING");
+  const [orders, setOrders] = useState(null); // null = loading
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(null);
+
+  const load = useCallback(async () => {
+    setError("");
+    setOrders(null);
+    try {
+      setOrders(await api(`/api/admin/orders?status=${tab}`));
+    } catch (e) {
+      setError(errText(e, "Could not load orders."));
+      setOrders([]);
+    }
+  }, [tab]);
+
+  useEffect(() => { load(); }, [load]);
+
+  const act = async (o, action, confirmText) => {
+    if (confirmText && !window.confirm(confirmText)) return;
+    setBusy(o.id);
+    setError("");
+    try {
+      await api(`/api/admin/orders/${o.id}/${action}`, { method: "POST" });
+      setOrders((list) => (list || []).filter((x) => x.id !== o.id));
+    } catch (e) {
+      setError(errText(e, "That did not work. Please try again."));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <>
+      <div className="adm-bar">
+        <div className="dx-coins" role="tablist" aria-label="Order status">
+          {ORDER_TABS.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`dx-coin ${tab === t.id ? "on" : ""}`} onClick={() => setTab(t.id)}>
+              {t.label}
+            </button>
+          ))}
+        </div>
+        <button className="dx-btn ghost" onClick={load} disabled={orders === null}>
+          <Icon name="refresh" size={16} />Refresh
+        </button>
+      </div>
+
+      {error && <p className="dx-msg bad" role="alert">{error}</p>}
+
+      {orders === null ? (
+        <p className="dx-muted">Loading…</p>
+      ) : orders.length === 0 ? (
+        !error && <p className="dx-empty">Nothing here.</p>
+      ) : (
+        <div className="adm-list">
+          {orders.map((o) => (
+            <article key={o.id} className="adm-claim">
+              <div className="adm-top">
+                <b>{o.reference}</b>
+                <span className="dx-status">{o.status.replace("_", " ")}</span>
+              </div>
+              <p className="adm-meta">
+                {o.email} · <b>{money(o.total)}</b> · {fmtDate(o.createdAt)}
+              </p>
+              <ul className="adm-items">
+                {o.items.map((i, n) => (
+                  <li key={n}>{i.name} × {i.qty} <span>{money(i.unitPrice * i.qty)}</span></li>
+                ))}
+              </ul>
+
+              {o.status === "PENDING" && (
+                <div className="adm-review">
+                  <button className="dx-btn primary" onClick={() => act(o, "fulfill")} disabled={busy === o.id}>
+                    <Icon name="check" size={16} />Available, deliver
+                  </button>
+                  <button
+                    className="dx-btn ghost adm-reject"
+                    onClick={() => act(o, "unavailable",
+                      "Mark this product as NOT available? It will be set to sold out for everyone, and the customer will be asked to swap or get a refund.")}
+                    disabled={busy === o.id}
+                  >
+                    <Icon name="close" size={16} />Not available
+                  </button>
+                </div>
+              )}
+
+              {o.status === "ACTION_REQUIRED" && (
+                <p className="dx-muted">Waiting for the customer to choose a swap or a refund.</p>
+              )}
+
+              {o.status === "REFUND_REQUESTED" && (
+                <>
+                  <p className="adm-check warn">
+                    Send <b>{money(o.total)}</b> worth of <b>{o.refundCoin}</b> to the address below. Check it carefully,
+                    because a wrong address cannot be recovered.
+                  </p>
+                  <code className="adm-tx">{o.refundAddress}</code>
+                  <div className="adm-review">
+                    <button
+                      className="dx-btn primary"
+                      onClick={() => act(o, "refunded", "Confirm that you have sent this refund?")}
+                      disabled={busy === o.id}
+                    >
+                      <Icon name="check" size={16} />Mark refund sent
+                    </button>
+                  </div>
+                </>
+              )}
+            </article>
+          ))}
+        </div>
+      )}
+    </>
+  );
+}
+
+/* ---------------------------------------------------------------- Deposits */
+
+function Deposits() {
   const { prices } = usePrices();
   const [tab, setTab] = useState("PENDING");
   const [claims, setClaims] = useState(null); // null = loading
@@ -30,7 +189,7 @@ export default function AdminPage() {
     try {
       setClaims(await api(`/api/admin/payments/claims?status=${tab}`));
     } catch (e) {
-      setError(e.status === 403 ? "You do not have access to this page." : (e.message || "Could not load payments."));
+      setError(errText(e, "Could not load payments."));
       setClaims([]);
     }
   }, [tab]);
@@ -105,30 +264,18 @@ export default function AdminPage() {
   };
 
   return (
-    <section className="dx-page">
-      <header className="dx-page-head">
-        <div>
-          <span className="dx-eyebrow">Admin</span>
-          <h1>Payment claims</h1>
+    <>
+      <div className="adm-bar">
+        <div className="dx-coins" role="tablist" aria-label="Claim status">
+          {CLAIM_TABS.map((t) => (
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className={`dx-coin ${tab === t.id ? "on" : ""}`} onClick={() => setTab(t.id)}>
+              {t.label}
+            </button>
+          ))}
         </div>
         <button className="dx-btn ghost" onClick={load} disabled={claims === null}>
           <Icon name="refresh" size={16} />Refresh
         </button>
-      </header>
-
-      <div className="dx-coins" role="tablist" aria-label="Claim status">
-        {TABS.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            aria-selected={tab === t.id}
-            className={`dx-coin ${tab === t.id ? "on" : ""}`}
-            onClick={() => setTab(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
       </div>
 
       {error && <p className="dx-msg bad" role="alert">{error}</p>}
@@ -151,12 +298,7 @@ export default function AdminPage() {
               <code className="adm-tx">{c.txid}</code>
 
               <div className="adm-actions">
-                <a
-                  className="dx-btn ghost adm-sm"
-                  href={`${EXPLORER}/tx/${c.txid}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
+                <a className="dx-btn ghost adm-sm" href={`${EXPLORER}/tx/${c.txid}`} target="_blank" rel="noopener noreferrer">
                   <Icon name="arrow" size={14} />View on mempool.space
                 </a>
                 <button className="dx-btn ghost adm-sm" onClick={() => check(c)} disabled={checks[c.id]?.loading}>
@@ -189,6 +331,6 @@ export default function AdminPage() {
           ))}
         </div>
       )}
-    </section>
+    </>
   );
 }

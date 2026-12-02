@@ -29,7 +29,7 @@ const usd = (n) => `$${Number(n).toLocaleString("en-US")}`;
 function ProductCard({ p, flash, onAdd }) {
   const pc = CATEGORIES.find((c) => c.id === p.category);
   const hasBalance = p.balance != null;
-  const soldOut = p.stock === 0;
+  const soldOut = stockOf(p.id) === 0;
 
   const button = (
     <button onClick={() => onAdd(p.id)} disabled={soldOut} className={flash === p.id ? "ok" : ""}>
@@ -91,7 +91,7 @@ function SubCard({ cat, sub, onOpen }) {
 
 // Used for  /  (dashboard),  /products,  /category/:id  and  /category/:id?sub=<subcategory id>
 export default function HomePage() {
-  const { add } = useStore();
+  const { add, stockOf } = useStore();
   const { id } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();

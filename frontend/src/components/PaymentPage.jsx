@@ -4,6 +4,7 @@ import Icon from "./Icon.jsx";
 import { CoinLogo } from "./Media.jsx";
 import { useStore, money } from "../store.jsx";
 import { api } from "../api.js";
+import OrderActions from "./OrderActions.jsx";
 import { PAY_OPTIONS, usePrices, toCrypto, fmtCrypto, fmtRate } from "../payments.js";
 
 const PRESETS = [25, 50, 100, 250];
@@ -116,6 +117,8 @@ export default function PaymentPage({ presetAmount, onBack, onAccount, onCheckou
           <p>Cryptocurrency deposit</p>
         </div>
       </header>
+
+      <OrderActions />
 
       <p className="dx-warn pay-demo">
         Send the exact amount to the address below, then paste your transaction ID and submit. Your balance is

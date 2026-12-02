@@ -1109,3 +1109,16 @@
   .adm-review .dx-btn { flex: 1 1 calc(50% - 4px); justify-content: center; }
   .adm-amt { flex: 1 1 100%; }
 }
+
+
+/* =====================  Orders: admin queue + customer choices  ===================== */
+.adm-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.adm-items { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; font-size: 14px; }
+.adm-items li { display: flex; justify-content: space-between; gap: 12px; color: #c4cdc8; }
+.adm-items span { color: var(--text); font-weight: 600; white-space: nowrap; }
+.oa-list { display: grid; gap: 8px; }
+.oa-alt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--field); }
+.oa-alt > div { min-width: 0; }
+.oa-alt b { display: block; font-size: 14px; line-height: 1.35; }
+.oa-alt small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; }
+.oa-alt .oa-short { color: #f5b94a; }

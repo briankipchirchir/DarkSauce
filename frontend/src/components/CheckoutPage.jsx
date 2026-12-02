@@ -4,29 +4,36 @@ import { useStore, money } from "../store.jsx";
 
 export default function CheckoutPage({ onBack, onTopUp, onOrders, onBrowse }) {
   const { cartItems, cartTotal, state, checkout } = useStore();
-  const [paid, setPaid] = useState(null);
+  const [placed, setPlaced] = useState(null); // order references returned by the server
   const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState("");
 
   const short = Math.round((cartTotal - state.balance) * 100) / 100;
   const enough = short <= 0;
 
   const pay = async () => {
     setBusy(true);
-    await new Promise((r) => setTimeout(r, 700));
-    const id = checkout();
-    setBusy(false);
-    if (id) setPaid(id);
+    setErr("");
+    try {
+      const refs = await checkout();
+      if (refs) setPlaced(refs);
+    } catch (e) {
+      setErr(e?.message || "Could not place your order. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   };
 
-  if (paid) {
-    const order = state.orders.find((o) => o.id === paid);
+  if (placed) {
     return (
       <section className="dx-page">
         <div className="dx-panel dx-center">
           <div className="dx-done"><Icon name="check" size={30} /></div>
-          <h2>Order placed</h2>
+          <h2>{placed.length === 1 ? "Order placed" : `${placed.length} orders placed`}</h2>
           <p className="dx-muted">
-            Order <b>{paid}</b>{order ? <> for <b>{money(order.total)}</b></> : null} was paid from your balance.
+            {placed.length === 1 ? <>Order <b>{placed[0]}</b></> : <>Orders <b>{placed.join(", ")}</b></>} was paid from
+            your balance. We are confirming availability now. Follow it under My Orders. If something turns out to be
+            unavailable, you can swap it for a similar product or get a refund.
           </p>
           <div className="dx-actions" style={{ justifyContent: "center" }}>
             <button className="dx-btn primary" onClick={onOrders}>View orders</button>
@@ -81,6 +88,7 @@ export default function CheckoutPage({ onBack, onTopUp, onOrders, onBrowse }) {
               You need {money(short)} more to pay for this order. Top up your balance, then come back.
             </p>
           )}
+          {err && <p className="dx-msg bad" role="alert">{err}</p>}
 
           {enough ? (
             <button className="dx-btn primary dx-wide" onClick={pay} disabled={busy}>
