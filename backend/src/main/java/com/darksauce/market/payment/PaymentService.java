@@ -9,13 +9,17 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.darksauce.market.shop.LedgerService;
+
 @Service
 public class PaymentService {
 
     private final JdbcTemplate jdbc;
+    private final LedgerService ledger;
 
-    public PaymentService(JdbcTemplate jdbc) {
+    public PaymentService(JdbcTemplate jdbc, LedgerService ledger) {
         this.jdbc = jdbc;
+        this.ledger = ledger;
     }
 
     /** Stores a claim as PENDING. Throws DuplicateKeyException if the txid was already submitted. */
@@ -44,9 +48,8 @@ public class PaymentService {
     }
 
     /**
-     * Approves a PENDING claim and credits the user's balance in one transaction.
-     * Returns false if the claim does not exist or was already reviewed, so a double click
-     * or a retry can never credit twice.
+     * Approves a PENDING claim and credits the user's balance (with a ledger row) in one transaction.
+     * Returns false if the claim does not exist or was already reviewed.
      */
     @Transactional
     public boolean approve(UUID claimId, UUID adminId, BigDecimal amountOverride) {
@@ -63,7 +66,7 @@ public class PaymentService {
             "update payment_claims set status = 'APPROVED', amount_usd = ?, reviewed_by = ?, reviewed_at = now() "
                 + "where id = ?",
             amount, adminId, claimId);
-        jdbc.update("update users set balance = balance + ? where id = ?", amount, userId);
+        ledger.apply(userId, amount, "DEPOSIT", "CLAIM", claimId, "Bitcoin deposit");
         return true;
     }
 
