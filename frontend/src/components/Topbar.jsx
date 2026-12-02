@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import Icon from "./Icon.jsx";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "./Logo.jsx";
+import { useAuth } from "../auth.jsx";
 
 export default function Topbar({
   user, balance, cartCount, query, onQuery,
@@ -9,6 +10,10 @@ export default function Topbar({
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
+  const navigate = useNavigate();
+  const { user: account } = useAuth();
+  // Only decides whether the link is shown. The server checks the role on every admin request.
+  const isAdmin = account?.role === "ADMIN";
 
   useEffect(() => {
     if (!open) return;
@@ -70,6 +75,11 @@ export default function Topbar({
             <div className="dx-menu-pop" role="menu">
               <button role="menuitem" onClick={pick(onAccount)}><Icon name="user" size={18} />My Account</button>
               <button role="menuitem" onClick={pick(onOrders)}><Icon name="orders" size={18} />My Orders</button>
+              {isAdmin && (
+                <button role="menuitem" onClick={pick(() => navigate("/admin"))}>
+                  <Icon name="shield" size={18} />Admin
+                </button>
+              )}
               <hr />
               <button role="menuitem" className="danger" onClick={pick(onLogout)}><Icon name="logout" size={18} />Logout</button>
             </div>
