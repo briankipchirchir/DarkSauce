@@ -27,7 +27,7 @@ public class PaymentService {
         UUID id = UUID.randomUUID();
         jdbc.update(
             "insert into payment_claims (id, user_id, coin, amount_usd, txid) values (?, ?, ?, ?, ?)",
-            id, userId, coin, amountUsd, txid.toLowerCase());
+            id, userId, coin, amountUsd, txid);
         return id;
     }
 
@@ -66,7 +66,7 @@ public class PaymentService {
             "update payment_claims set status = 'APPROVED', amount_usd = ?, reviewed_by = ?, reviewed_at = now() "
                 + "where id = ?",
             amount, adminId, claimId);
-        ledger.apply(userId, amount, "DEPOSIT", "CLAIM", claimId, "Bitcoin deposit");
+        ledger.apply(userId, amount, "DEPOSIT", "CLAIM", claimId, "Crypto deposit");
         return true;
     }
 

@@ -4,7 +4,9 @@ import java.math.BigDecimal;
 import java.time.Duration;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
+import java.util.regex.Pattern;
 
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.http.HttpStatus;
@@ -24,17 +26,29 @@ import jakarta.validation.constraints.DecimalMax;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
 
 @RestController
 @RequestMapping("/api/payments")
 public class PaymentController {
 
     record ClaimRequest(
-            @NotBlank String coin,
+            @NotBlank @Size(max = 20) String coin,
             @NotNull @DecimalMin("5") @DecimalMax("10000") BigDecimal amountUsd,
-            @NotBlank @Pattern(regexp = "^[0-9a-fA-F]{64}$", message = "Enter a valid transaction ID.") String txid) {
+            @NotBlank @Size(max = 100) String txid) {
     }
+
+    private static final Pattern HEX64 = Pattern.compile("^[0-9a-fA-F]{64}$");
+
+    /** The coins we accept and what a valid transaction ID looks like for each. */
+    private static final Map<String, Pattern> TXID_FORMATS = Map.of(
+        "BTC", HEX64,
+        "LTC", HEX64,
+        "ETH", Pattern.compile("^0x[0-9a-fA-F]{66}$".replace("66", "64")),
+        "SOL", Pattern.compile("^[1-9A-HJ-NP-Za-km-z]{80,90}$"));
+
+    /** Hex IDs are stored lower-case so the same transaction can't be submitted twice in different cases. Solana IDs are case-sensitive. */
+    private static final Set<String> HEX_COINS = Set.of("BTC", "LTC", "ETH");
 
     private final PaymentService payments;
     private final RateLimiter limiter;
@@ -48,12 +62,23 @@ public class PaymentController {
     public ResponseEntity<?> submit(@AuthenticationPrincipal AuthUser me, @Valid @RequestBody ClaimRequest req) {
         limiter.require("claim:" + me.id(), 5, Duration.ofMinutes(15));
 
-        if (!"BTC".equalsIgnoreCase(req.coin())) {
+        String coin = req.coin().trim().toUpperCase();
+        Pattern format = TXID_FORMATS.get(coin);
+        if (format == null) {
             return ResponseEntity.badRequest()
                 .body(Map.of("error", "validation", "message", "That coin is not accepted."));
         }
+        String txid = req.txid().trim();
+        if (!format.matcher(txid).matches()) {
+            return ResponseEntity.badRequest()
+                .body(Map.of("error", "validation", "message", "Enter a valid " + coin + " transaction ID."));
+        }
+        if (HEX_COINS.contains(coin)) {
+            txid = txid.toLowerCase();
+        }
+
         try {
-            UUID id = payments.submit(me.id(), "BTC", req.amountUsd(), req.txid());
+            UUID id = payments.submit(me.id(), coin, req.amountUsd(), txid);
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", id, "status", "PENDING"));
         } catch (DuplicateKeyException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT)

@@ -3,11 +3,8 @@ import Icon from "./Icon.jsx";
 import { money, fmtDate } from "../store.jsx";
 import { api } from "../api.js";
 import { usePrices } from "../payments.js";
+import DepositCheck from "./DepositCheck.jsx";
 
-// Must match the address in PaymentPage.jsx
-const BTC_ADDRESS = "bc1qaaswqgm0dtr0rl0evxjy562n5dta3vz0n98eml";
-const REQUIRED_CONF = 3;
-const EXPLORER = "https://mempool.space";
 
 const CLAIM_TABS = [
   { id: "PENDING", label: "Pending" },
@@ -181,7 +178,6 @@ function Deposits() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(null);
   const [amounts, setAmounts] = useState({}); // claim id -> amount to credit (text)
-  const [checks, setChecks] = useState({});   // claim id -> blockchain check result
 
   const load = useCallback(async () => {
     setError("");
@@ -218,51 +214,6 @@ function Deposits() {
     }
   };
 
-  // Looks the transaction up on mempool.space and sums what it pays to our address.
-  const check = async (c) => {
-    setChecks((s) => ({ ...s, [c.id]: { loading: true } }));
-    try {
-      const [txRes, tipRes] = await Promise.all([
-        fetch(`${EXPLORER}/api/tx/${c.txid}`),
-        fetch(`${EXPLORER}/api/blocks/tip/height`),
-      ]);
-      if (txRes.status === 404 || txRes.status === 400) {
-        setChecks((s) => ({ ...s, [c.id]: { found: false } }));
-        return;
-      }
-      if (!txRes.ok || !tipRes.ok) throw new Error("lookup failed");
-      const tx = await txRes.json();
-      const tip = Number(await tipRes.text());
-      const sats = (tx.vout || [])
-        .filter((o) => o.scriptpubkey_address === BTC_ADDRESS)
-        .reduce((sum, o) => sum + o.value, 0);
-      const conf = tx.status?.confirmed ? tip - tx.status.block_height + 1 : 0;
-      setChecks((s) => ({ ...s, [c.id]: { found: true, sats, conf } }));
-    } catch {
-      setChecks((s) => ({ ...s, [c.id]: { error: true } }));
-    }
-  };
-
-  const renderCheck = (c) => {
-    const r = checks[c.id];
-    if (!r) return null;
-    if (r.loading) return <p className="adm-check">Checking the blockchain…</p>;
-    if (r.error) return <p className="adm-check bad">Could not reach mempool.space. Use the link above to check it yourself.</p>;
-    if (!r.found) return <p className="adm-check bad">Transaction not found on the Bitcoin network. It may be fake or mistyped.</p>;
-    if (r.sats === 0) return <p className="adm-check bad">This transaction does not pay your address.</p>;
-    const btc = r.sats / 1e8;
-    const usd = prices?.bitcoin ? btc * prices.bitcoin : null;
-    const ok = r.conf >= REQUIRED_CONF;
-    return (
-      <p className={`adm-check ${ok ? "good" : "warn"}`}>
-        Paid to your address: <b>{btc.toFixed(8)} BTC</b>
-        {usd != null && <> (about {money(usd)} at the current rate)</>}.
-        <br />
-        Confirmations: <b>{r.conf}</b> of {REQUIRED_CONF} needed{r.conf === 0 ? " (not confirmed yet)" : ""}.
-      </p>
-    );
-  };
-
   return (
     <>
       <div className="adm-bar">
@@ -297,16 +248,7 @@ function Deposits() {
               </p>
               <code className="adm-tx">{c.txid}</code>
 
-              <div className="adm-actions">
-                <a className="dx-btn ghost adm-sm" href={`${EXPLORER}/tx/${c.txid}`} target="_blank" rel="noopener noreferrer">
-                  <Icon name="arrow" size={14} />View on mempool.space
-                </a>
-                <button className="dx-btn ghost adm-sm" onClick={() => check(c)} disabled={checks[c.id]?.loading}>
-                  <Icon name="shield" size={14} />Check on blockchain
-                </button>
-              </div>
-
-              {renderCheck(c)}
+              <DepositCheck claim={c} prices={prices} />
 
               {tab === "PENDING" && (
                 <div className="adm-review">

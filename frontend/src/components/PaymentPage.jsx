@@ -4,32 +4,14 @@ import Icon from "./Icon.jsx";
 import { CoinLogo } from "./Media.jsx";
 import { useStore, money } from "../store.jsx";
 import { api } from "../api.js";
+import { ADDRESSES, QR_IMAGES, normalizeTxid, txidHint } from "../wallets.js";
 import OrderActions from "./OrderActions.jsx";
 import { PAY_OPTIONS, usePrices, toCrypto, fmtCrypto, fmtRate } from "../payments.js";
 
 const PRESETS = [25, 50, 100, 250];
 
-// Your own receiving addresses, keyed by the coin id used in PAY_OPTIONS (src/data.js).
-// Only coins listed here are offered to users.
-const ADDRESSES = {
-  BTC: "bc1q4n3ven46ahzee5hzsssvkj6jp6uj98gsvmv4dk",
-  ETH: "0x6422C6e0d4afD789aFF7B9d5bD2158980F113bD6",
-  SOL: "5ShgCbnWD624sWYsgvPEbyBgHYTPx9VEZwPWhr641yxf",
-  LTC: "ltc1q4fqrddq56tfua6jzfvwp2gc3cfngs39lmaugma",
-};
-
-// Ready-made QR images (from your wallet), served from frontend/public/images.
-// Coins without an image fall back to a generated QR code.
-const QR_IMAGES = {
-  BTC: "/images/addressQrCode.png",
-  ETH: "/images/ether.png",
-  SOL: "/images/solana.png",
-  LTC: "/images/litcoin.png",
-};
-
 const OPTIONS = PAY_OPTIONS.filter((o) => ADDRESSES[o.id]);
 
-const TXID_RE = /^[0-9a-fA-F]{64}$/;
 
 const copyText = async (text) => {
   try { await navigator.clipboard.writeText(text); return true; } catch { /* try the fallback */ }
@@ -97,13 +79,14 @@ export default function PaymentPage({ presetAmount, onBack, onAccount, onCheckou
   const submit = async () => {
     const id = txid.trim();
     if (!valid) { setErr("Enter an amount between $5 and $10,000."); return; }
-    if (!TXID_RE.test(id)) { setErr("Enter the 64-character transaction ID (txid) from your wallet."); return; }
+    const clean = normalizeTxid(opt.id, id);
+    if (!clean) { setErr(`Enter a valid ${opt.symbol} transaction ID (${txidHint(opt.id)}).`); return; }
     setErr("");
     setPhase("submitting");
     try {
       await api("/api/payments/claims", {
         method: "POST",
-        body: { coin: opt.id, amountUsd: num, txid: id },
+        body: { coin: opt.id, amountUsd: num, txid: clean },
       });
       setPhase("pending");
     } catch (e) {
@@ -185,7 +168,7 @@ export default function PaymentPage({ presetAmount, onBack, onAccount, onCheckou
                   aria-checked={o.id === opt.id}
                   disabled={locked}
                   className={`pay-coin ${o.id === opt.id ? "on" : ""}`}
-                  onClick={() => { setOptId(o.id); setCopied(false); }}
+                  onClick={() => { setOptId(o.id); setCopied(false); setTxid(""); }}
                 >
                   <CoinLogo src={o.logo} size={24} fallback={<span className="dx-clogo dx-clogo-fb" style={{ width: 24, height: 24 }}>{o.symbol[0]}</span>} />
                   <span>{o.id}</span>
@@ -245,7 +228,7 @@ export default function PaymentPage({ presetAmount, onBack, onAccount, onCheckou
               <div className="pay-addr">
                 <input
                   aria-label="Transaction ID"
-                  placeholder="Paste the 64-character transaction ID"
+                  placeholder={`Paste your ${opt.symbol} transaction ID`}
                   value={txid}
                   disabled={locked}
                   spellCheck={false}
