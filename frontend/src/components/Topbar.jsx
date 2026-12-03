@@ -3,6 +3,7 @@ import Icon from "./Icon.jsx";
 import { Link, useNavigate } from "react-router-dom";
 import Logo from "./Logo.jsx";
 import { useAuth } from "../auth.jsx";
+import { useStore } from "../store.jsx";
 
 export default function Topbar({
   user, balance, cartCount, query, onQuery,
@@ -14,6 +15,8 @@ export default function Topbar({
   const { user: account } = useAuth();
   // Only decides whether the link is shown. The server checks the role on every admin request.
   const isAdmin = account?.role === "ADMIN";
+  const { state } = useStore();
+  const todo = state.orders.filter((o) => o.status === "ACTION_REQUIRED").length;
 
   useEffect(() => {
     if (!open) return;
@@ -69,10 +72,16 @@ export default function Topbar({
             <span className="dx-avatar">{user.charAt(0).toUpperCase()}</span>
             <span className="dx-uname">{user}</span>
             <span className={`dx-caret ${open ? "up" : ""}`}><Icon name="chevron" size={14} /></span>
+            {todo > 0 && <i className="dx-badge" aria-label={`${todo} orders need your action`}>{todo}</i>}
           </button>
 
           {open && (
             <div className="dx-menu-pop" role="menu">
+              {todo > 0 && (
+                <button role="menuitem" onClick={pick(() => navigate("/pay"))}>
+                  <Icon name="alert" size={18} />Action needed ({todo})
+                </button>
+              )}
               <button role="menuitem" onClick={pick(onAccount)}><Icon name="user" size={18} />My Account</button>
               <button role="menuitem" onClick={pick(onOrders)}><Icon name="orders" size={18} />My Orders</button>
               {isAdmin && (
