@@ -107,9 +107,10 @@ public class OrderService {
         List<Map<String, Object>> alts = jdbc.queryForList(
             "select p.id, p.name, p.description, p.price, p.image from products p "
                 + "where p.active and p.stock >= ? and p.id <> ? "
+                + "and p.id not in (select product_id from order_unavailable where order_id = ?) "
                 + "and p.subcategory = (select subcategory from products where id = ?) "
                 + "order by p.price asc, p.id",
-            qty, pid, pid);
+            qty, pid, orderId, pid);
 
         List<Map<String, Object>> out = new ArrayList<>();
         for (Map<String, Object> a : alts) {
@@ -139,8 +140,9 @@ public class OrderService {
 
         List<Map<String, Object>> np = jdbc.queryForList(
             "select name, price from products where id = ? and active and id <> ? "
+                + "and id not in (select product_id from order_unavailable where order_id = ?) "
                 + "and subcategory = (select subcategory from products where id = ?)",
-            newProductId, oldPid, oldPid);
+            newProductId, oldPid, orderId, oldPid);
         if (np.isEmpty()) {
             throw new ShopException(HttpStatus.BAD_REQUEST, "invalid_choice", "That product is not an option for this order.");
         }
@@ -214,14 +216,18 @@ public class OrderService {
     @Transactional
     public boolean markUnavailable(UUID adminId, UUID orderId) {
         List<Map<String, Object>> r = jdbc.queryForList(
-            "select oi.product_id from orders o join order_items oi on oi.order_id = o.id "
+            "select oi.product_id, oi.qty from orders o join order_items oi on oi.order_id = o.id "
                 + "where o.id = ? and o.status = 'PENDING' for update of o", orderId);
         if (r.isEmpty()) {
             return false;
         }
         Object pid = r.get(0).get("product_id");
         if (pid != null) {
-            jdbc.update("update products set stock = 0, updated_at = now() where id = ?", pid);
+            int qty = ((Number) r.get(0).get("qty")).intValue();
+            // Unavailable for THIS customer only: remember it for this order and give the reserved
+            // unit back, so the product stays on sale for everybody else.
+            jdbc.update("insert into order_unavailable (order_id, product_id) values (?, ?) on conflict do nothing", orderId, pid);
+            jdbc.update("update products set stock = stock + ?, updated_at = now() where id = ?", qty, pid);
         }
         jdbc.update("update orders set status = 'ACTION_REQUIRED', updated_at = now() where id = ?", orderId);
         audit(adminId, "ORDER_UNAVAILABLE", orderId, pid == null ? "{}" : "{\"productId\":" + pid + "}");

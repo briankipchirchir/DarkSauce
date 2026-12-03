@@ -131,7 +131,7 @@ function Orders() {
                   <button
                     className="dx-btn ghost adm-reject"
                     onClick={() => act(o, "unavailable",
-                      "Mark this product as NOT available? It will be set to sold out for everyone, and the customer will be asked to swap or get a refund.")}
+                      "Mark this order as NOT available? Only this customer is affected: they will be asked to swap or get a refund. The product stays on sale for everyone else.")}
                     disabled={busy === o.id}
                   >
                     <Icon name="close" size={16} />Not available
