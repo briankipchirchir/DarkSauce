@@ -28,7 +28,7 @@ const coinImg = (file) => `/images/coins/${file}`;
 // ---------------------------------------------------------------------------
 export const COINS = [
   { symbol: "BTC",  name: "Bitcoin",  coingeckoId: "bitcoin",  logo: coinImg("btc.png"),  accepted: true },
-  { symbol: "ETH",  name: "Ethereum", coingeckoId: "ethereum", logo: coinImg("ethere.png"),  accepted: false },
+  { symbol: "ETH",  name: "Ethereum", coingeckoId: "ethereum", logo: coinImg("ethere.png"),  accepted: true },
   { symbol: "LTC",  name: "Litecoin", coingeckoId: "litecoin", logo: coinImg("lol.png"),  accepted: true },
   { symbol: "SOL",  name: "Solana",   coingeckoId: "solana",   logo: coinImg("solana.png"),  accepted: true },
   { symbol: "USDT", name: "Tether",   coingeckoId: "tether",   logo: coinImg("tet.png"), accepted: true },

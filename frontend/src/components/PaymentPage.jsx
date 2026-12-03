@@ -24,7 +24,7 @@ const QR_IMAGES = {
   BTC: "/images/addressQrCode.png",
   ETH: "/images/ether.png",
   SOL: "/images/solana.png",
-  LTC: "/images/litecoin.png",
+  LTC: "/images/litcoin.png",
 };
 
 const OPTIONS = PAY_OPTIONS.filter((o) => ADDRESSES[o.id]);
