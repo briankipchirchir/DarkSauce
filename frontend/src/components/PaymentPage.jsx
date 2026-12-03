@@ -12,13 +12,19 @@ const PRESETS = [25, 50, 100, 250];
 // Your own receiving addresses, keyed by the coin id used in PAY_OPTIONS (src/data.js).
 // Only coins listed here are offered to users.
 const ADDRESSES = {
-  BTC: "bc1qaaswqgm0dtr0rl0evxjy562n5dta3vz0n98eml",
+  BTC: "bc1q4n3ven46ahzee5hzsssvkj6jp6uj98gsvmv4dk",
+  ETH: "0x6422C6e0d4afD789aFF7B9d5bD2158980F113bD6",
+  SOL: "5ShgCbnWD624sWYsgvPEbyBgHYTPx9VEZwPWhr641yxf",
+  LTC: "ltc1q4fqrddq56tfua6jzfvwp2gc3cfngs39lmaugma",
 };
 
 // Ready-made QR images (from your wallet), served from frontend/public/images.
 // Coins without an image fall back to a generated QR code.
 const QR_IMAGES = {
   BTC: "/images/addressQrCode.png",
+  ETH: "/images/ether.png",
+  SOL: "/images/solana.png",
+  LTC: "/images/litecoin.png",
 };
 
 const OPTIONS = PAY_OPTIONS.filter((o) => ADDRESSES[o.id]);
