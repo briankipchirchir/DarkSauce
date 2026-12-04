@@ -27,6 +27,7 @@ const usd = (n) => `$${Number(n).toLocaleString("en-US")}`;
    - With a balance (e.g. gift cards): shows Balance and Price, then the Add button.
    - Without a balance: shows just the price next to the Add button. */
 function ProductCard({ p, flash, onAdd }) {
+  const { stockOf } = useStore();
   const pc = CATEGORIES.find((c) => c.id === p.category);
   const hasBalance = p.balance != null;
   const soldOut = stockOf(p.id) === 0;
@@ -91,7 +92,7 @@ function SubCard({ cat, sub, onOpen }) {
 
 // Used for  /  (dashboard),  /products,  /category/:id  and  /category/:id?sub=<subcategory id>
 export default function HomePage() {
-  const { add, stockOf } = useStore();
+  const { add } = useStore();
   const { id } = useParams();
   const { pathname } = useLocation();
   const navigate = useNavigate();
