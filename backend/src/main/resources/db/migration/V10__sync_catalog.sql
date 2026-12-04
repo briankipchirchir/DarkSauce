@@ -1,3 +1,15 @@
+delete from products;
+delete from categories;
+insert into categories (id, label, sort_order) values
+('CANADIAN LOGS', 'CANADIAN LOGS', 100),
+('DUMPS', 'DUMPS', 100),
+('EGIFT CARDS', 'EGIFT CARDS', 100),
+('NETWORK & PRIVACY TOOLS', 'NETWORK & PRIVACY TOOLS', 100),
+('NON VBv CCs', 'NON VBv CCs', 100),
+('PAYPAL_CASHAPP', 'PAYPAL_CASHAPP', 100),
+('UK BANK LOGS', 'UK BANK LOGS', 100),
+('USA BANK LOGS', 'USA BANK LOGS', 100);
+
 -- Auto-generated: syncs 273 product(s) present in data.js but missing from the database.
 insert into products (id, category_id, subcategory, name, description, price, image, image_fit, stock, badge) values
  (17, 'USA BANK LOGS', 'CITI BANK', 'CITI BANK', 'Citi Login Info ✅ Email access ✅ IDentity : Driver''s license ✅ Additional Info : [ATM-Pin - Accou...', 240, '/images/products/cit.png', 'cover', 50, 'Popular'),
