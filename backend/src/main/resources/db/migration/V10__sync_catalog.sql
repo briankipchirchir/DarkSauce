@@ -272,6 +272,7 @@ insert into products (id, category_id, subcategory, name, description, price, im
  (259091, 'NON VBv CCs', 'NON VBv CCs', 'NON VBv CCs', NULL, 38, '/images/products/259091.jpg', 'cover', 2, NULL),
  (237661, 'NON VBv CCs', 'NON VBv CCs', 'NON VBv CCs', NULL, 67, '/images/products/237661.jpg', 'cover', 11, NULL),
  (246961, 'NON VBv CCs', 'NON VBv CCs', 'NON VBv CCs', NULL, 44, '/images/products/246961.jpg', 'cover', 1, NULL),
- (256961, 'NON VBv CCs', 'NON VBv CCs', 'NON VBv CCs', NULL, 70, '/images/products/256961.jpg', 'cover', 2, NULL);
+ (256961, 'NON VBv CCs', 'NON VBv CCs', 'NON VBv CCs', NULL, 70, '/images/products/256961.jpg', 'cover', 2, NULL)
+ON CONFLICT (id) DO NOTHING;
 
 select setval(pg_get_serial_sequence('products', 'id'), (select max(id) from products));
